@@ -1,0 +1,46 @@
+<zk>
+    <!--
+    When does <apply> re-create its template?
+    1. Type something into every textbox.
+    2. Click "Refresh". It notifies "item" without changing any value.
+    Textboxes inside a re-created template lose the typed text, and their "created at" time changes.
+    -->
+    <vlayout viewModel="@id('vm')@init('org.zkoss.mvvm.shadow.ApplyRecreationVM')" spacing="1em">
+        <button id="refresh" label="Refresh" onClick="@command('refresh')"/>
+
+        <groupbox id="loadCase" title="1. @load dynamic property: re-created on every refresh">
+            <apply template="editor" heading="@load(vm.item.title)"/>
+        </groupbox>
+
+        <groupbox id="refCase" title="2. @ref dynamic property: kept">
+            <apply template="editor" heading="@ref(vm.item.title)"/>
+        </groupbox>
+
+        <groupbox id="outsideCase" title="3. Textbox outside the template: kept">
+            <hlayout>
+                <apply template="header" heading="@load(vm.item.title)"/>
+                <textbox placeholder="Type here"/>
+            </hlayout>
+        </groupbox>
+
+        <groupbox id="ifCase" title="4. if test stays true: kept">
+            <hlayout>
+                <if test="@load(vm.item.visible)">
+                    <label value="${'created at ' += vm.now}"/>
+                    <textbox placeholder="Type here"/>
+                </if>
+            </hlayout>
+        </groupbox>
+    </vlayout>
+
+    <template name="editor">
+        <hlayout>
+            <label value="@load(heading)"/>
+            <label value="${'created at ' += vm.now}"/>
+            <textbox placeholder="Type here"/>
+        </hlayout>
+    </template>
+    <template name="header">
+        <label value="@load(heading)"/>
+    </template>
+</zk>
