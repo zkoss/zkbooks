@@ -68,12 +68,15 @@ public class ZkCspFilterStrictDynamic implements Filter {
 			FilterChain chain) throws IOException, ServletException {
 		String hex = Hex.toHexString(_digest.digest(Integer.toString(RNG.nextInt()).getBytes()));
 		((HttpServletResponse) response).addHeader("Content-Security-Policy", String.format(cspHeader, hex));
+		// Expose the same nonce to the page, so ${cspNonce} renders the value that the header carries.
+		request.setAttribute("cspNonce", hex);
 
 		CapturingResponseWrapper capturingResponseWrapper = new CapturingResponseWrapper((HttpServletResponse) response);
 		chain.doFilter(request, capturingResponseWrapper);
 
 		String content = capturingResponseWrapper.getCaptureAsString();
-		String replacedContent = content.replaceAll("(?i)<script(\\s)*","<script nonce=\"" + hex + "\" ");
+		// A script that already carries an author-supplied nonce keeps it; the filter adds none.
+		String replacedContent = content.replaceAll("(?i)<script(?![^>]*\\snonce\\s*=)(\\s)*","<script nonce=\"" + hex + "\" ");
 
 		handleCompress((HttpServletRequest) request, response, replacedContent);
 		logger.log(Level.FINE, "filtered " + request + " \nwith nonce: " + hex);

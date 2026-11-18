@@ -1,0 +1,19 @@
+<?page complete="true"?>
+<html xmlns="http://www.zkoss.org/2005/zk/native"
+      xmlns:u="http://www.zkoss.org/2005/zul">
+    <head>
+        <zkhead/>
+        <!-- ${cspNonce} is the nonce of this response, the same value the Content-Security-Policy header carries.
+             The filter keeps this nonce, so the script is allowed to run under strict-dynamic. -->
+        <script nonce="${cspNonce}">
+            window.applicationReady = true;
+        </script>
+    </head>
+    <body>
+        <u:label value="Application script with the request nonce"/>
+        <p>
+            Open the page source. The script above has exactly one nonce attribute, and it matches the nonce in the
+            Content-Security-Policy response header.
+        </p>
+    </body>
+</html>
