@@ -74,13 +74,13 @@ function pick(rows) { return rows.filter(r =&gt; r.total &gt; limit); }</attribu
 &lt;/routes&gt;</attribute>
 	</codeeditor>
 
-	<n:h1>Theme</n:h1>
+	<n:h1>Color scheme</n:h1>
 	<n:p>
-	theme is light (default) or dark; dark adds the z-codeeditor-dark modifier and
+	colorScheme is light (default) or dark; dark adds the z-codeeditor-dark modifier and
 	swaps the surface plus the token palette. Any other non-null value raises a
 	WrongValueException.
 	</n:p>
-	<codeeditor language="css" theme="dark" height="140px" width="600px">
+	<codeeditor language="css" colorScheme="dark" height="140px" width="600px">
 		<attribute name="value">.z-button {
 	/* dark surface, VS Code Dark+ token colours */
 	border-radius: 4px;
@@ -145,14 +145,14 @@ Type here, then click away.</attribute>
 	<n:h1>Client-side API</n:h1>
 	<n:p>
 	the widget zul.code.Codeeditor exposes setValue, setLanguage, setReadonly,
-	setDisabled, setLineNumbers, setTabSize and setTheme (plus the matching
+	setDisabled, setLineNumbers, setTabSize and setColorScheme (plus the matching
 	getters). Called from the browser they reconfigure the live editor with no
 	server round-trip - useful for a toolbar that only changes how code is
 	displayed.
 	</n:p>
 	<hlayout>
-		<button label="dark" onClick='clientSide.setTheme("dark")'/>
-		<button label="light" onClick='clientSide.setTheme("light")'/>
+		<button label="dark" onClick='clientSide.setColorScheme("dark")'/>
+		<button label="light" onClick='clientSide.setColorScheme("light")'/>
 		<button label="gutter off" onClick='clientSide.setLineNumbers(false)'/>
 		<button label="gutter on" onClick='clientSide.setLineNumbers(true)'/>
 		<button label="as sql" onClick='clientSide.setLanguage("sql")'/>
@@ -203,7 +203,7 @@ GROUP BY customer_id</attribute>
 	-active-line; the token hooks are --zk-codeeditor-token- plus keyword, string,
 	comment, number, function, type, variable, tag, attribute or meta.
 	</n:p>
-	<codeeditor language="javascript" theme="dark" height="140px" width="600px"
+	<codeeditor language="javascript" colorScheme="dark" height="140px" width="600px"
 			style="--zk-codeeditor-background:#0b1021;
 				   --zk-codeeditor-color:#c0caf5;
 				   --zk-codeeditor-gutter-color:#3b4261;
@@ -311,7 +311,7 @@ function boot(cfg) {
 			</listbox>
 			<vlayout hflex="1">
 				<codeeditor id="snapshotView" language="json" readonly="true"
-							theme="dark" height="200px" hflex="1"/>
+							colorScheme="dark" height="200px" hflex="1"/>
 				<label id="snapshotNote"/>
 			</vlayout>
 		</hlayout>

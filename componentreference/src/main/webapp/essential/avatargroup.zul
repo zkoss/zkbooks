@@ -43,10 +43,10 @@
 	</avatargroup>
 
 	<n:h1>Max count</n:h1>
-	children beyond maxCount are hidden and replaced by a "+N" indicator,
-	which inherits the group's size and shape; maxCount="0" (default) means unlimited
-	<n:h2>maxCount="3" over 6 members</n:h2>
-	<avatargroup maxCount="3">
+	children beyond maxItems are hidden and replaced by a "+N" indicator,
+	which inherits the group's size and shape; maxItems="0" (default) means unlimited
+	<n:h2>maxItems="3" over 6 members</n:h2>
+	<avatargroup maxItems="3">
 		<avatar image="/images/avatar1.png"/>
 		<avatar image="/images/avatar2.png"/>
 		<avatar label="Tom Wu"/>
@@ -54,22 +54,22 @@
 		<avatar label="Ben Ho"/>
 		<avatar label="Cindy Kao"/>
 	</avatargroup>
-	<n:h2>maxCount="2" with a square large cascade</n:h2>
-	<avatargroup maxCount="2" size="large" shape="square">
+	<n:h2>maxItems="2" with a square large cascade</n:h2>
+	<avatargroup maxItems="2" size="large" shape="square">
 		<avatar image="/images/avatar1.png"/>
 		<avatar image="/images/avatar2.png"/>
 		<avatar label="Tom Wu"/>
 		<avatar label="Amy Lin"/>
 	</avatargroup>
-	<n:h2>maxCount larger than the child count adds no indicator</n:h2>
-	<avatargroup maxCount="10">
+	<n:h2>maxItems larger than the child count adds no indicator</n:h2>
+	<avatargroup maxItems="10">
 		<avatar image="/images/avatar1.png"/>
 		<avatar image="/images/avatar2.png"/>
 	</avatargroup>
 
 	<n:h1>Live update</n:h1>
 	the "+N" indicator is recalculated whenever a child is added or removed
-	<avatargroup id="liveGroup" maxCount="3">
+	<avatargroup id="liveGroup" maxItems="3">
 		<avatar image="/images/avatar1.png"/>
 		<avatar image="/images/avatar2.png"/>
 		<avatar label="Tom Wu"/>
@@ -114,7 +114,7 @@
 			<label value="FY26 Budget Plan.xlsx" style="font-weight:bold"/>
 		</hlayout>
 		<hlayout valign="middle">
-			<avatargroup size="small" maxCount="3">
+			<avatargroup size="small" maxItems="3">
 				<avatar image="/images/avatar1.png"/>
 				<avatar image="/images/avatar2.png"/>
 				<avatar label="Tom Wu"/>
@@ -171,7 +171,7 @@
 	the group shows the first two attendees; clicking the row reveals the full list
 	<vlayout style="border:1px solid #ddd; border-radius:4px; padding:12px; width:360px">
 		<label value="Sprint Review - Thu 14:00" style="font-weight:bold"/>
-		<avatargroup size="small" maxCount="2">
+		<avatargroup size="small" maxItems="2">
 			<avatar image="/images/avatar1.png"/>
 			<avatar image="/images/avatar2.png"/>
 			<avatar label="Tom Wu"/>

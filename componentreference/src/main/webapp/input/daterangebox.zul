@@ -436,8 +436,8 @@
 			</vlayout>
 		</div>
 		<n:div class="uc-note">
-			Pick dates inside the second booked window above to see the request rejected,
-			and drag across the freeze period to see the same check catch a policy block.
+			Pick dates inside the second booked window above and close the popup to see the request rejected,
+			and drag across the freeze period, then close the popup, to see the same check catch a policy block.
 		</n:div>
 	</div>
 	<zscript><![CDATA[

@@ -54,6 +54,13 @@ async function pickRange(page, id, beginDate, endDate, opts = {}) {
 	await sleep(400);
 	// A showTime popup stays open for the time row, so the post-condition is that the value
 	// committed - not that the popup closed.
+	// ZK 11 (11.0.0.FL.20261116) commits a showTime range when its popup closes, not on the
+	// second pick. Dismiss the popup through a label outside it, which is a plain dismissal;
+	// Esc stays off-limits (see the notes above).
+	if (await page.eval(`zkWidget('${id}').isShowTime()`)) {
+		await page.click(`Array.from(document.querySelectorAll('.z-label')).find(e => !e.closest('.z-daterangebox-popup'))`);
+		await sleep(500);
+	}
 	if (opts.mayReject) return;
 	const shown = await page.eval(inputsOf(id));
 	for (const d of [beginDate, endDate])

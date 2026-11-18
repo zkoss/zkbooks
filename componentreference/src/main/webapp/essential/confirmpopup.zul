@@ -21,19 +21,19 @@
 		<button label="warning">
 			<attribute name="onClick">sevWarning.open(self);</attribute>
 		</button>
-		<button label="danger">
-			<attribute name="onClick">sevDanger.open(self);</attribute>
+		<button label="error">
+			<attribute name="onClick">sevError.open(self);</attribute>
 		</button>
-		<button label="secondary">
-			<attribute name="onClick">sevSecondary.open(self);</attribute>
+		<button label="neutral">
+			<attribute name="onClick">sevNeutral.open(self);</attribute>
 		</button>
 	</hlayout>
 	<confirmpopup id="sevInfo" severity="info" message="Send the report now?"/>
 	<confirmpopup id="sevSuccess" severity="success" message="Mark the run as verified?"/>
 	<confirmpopup id="sevWarning" severity="warning" message="Overwrite the saved layout?"/>
-	<confirmpopup id="sevDanger" severity="danger"
+	<confirmpopup id="sevError" severity="error"
 				  message="This action cannot be undone. Continue?"/>
-	<confirmpopup id="sevSecondary" severity="secondary" message="Dismiss this reminder?"/>
+	<confirmpopup id="sevNeutral" severity="neutral" message="Dismiss this reminder?"/>
 
 	<n:h1>Placement</n:h1>
 	placement is relative to the reference element passed to open(), and it always wins over
@@ -62,7 +62,7 @@
 	<button label="Save changes">
 		<attribute name="onClick">custom.open(self);</attribute>
 	</button>
-	<confirmpopup id="custom" severity="info" header="Unsaved changes"
+	<confirmpopup id="custom" severity="info" title="Unsaved changes"
 				  iconSclass="z-icon-circle-info"
 				  message="Save your changes before leaving?"/>
 
@@ -77,8 +77,8 @@
 		</button>
 	</hlayout>
 	<confirmpopup id="focusOk" defaultFocus="ok" message="Submit the timesheet?"/>
-	<confirmpopup id="focusCancel" defaultFocus="cancel" severity="danger"
-				  header="Delete 3 records"
+	<confirmpopup id="focusCancel" defaultFocus="cancel" severity="error"
+				  title="Delete 3 records"
 				  message="The records cannot be recovered. Delete them?"/>
 	<n:p>
 		Tab cycles between OK and Cancel while the popup is open, and focus returns to the
@@ -108,7 +108,7 @@
 	<n:h1>Use Cases</n:h1>
 
 	<n:h2>Row delete in a grid</n:h2>
-	a danger confirmation anchored to the delete button of the row it affects
+	an error confirmation anchored to the delete button of the row it affects
 	<grid id="materialGrid" width="520px">
 		<columns>
 			<column label="Material" width="140px"/>
@@ -148,8 +148,8 @@
 			</row>
 		</rows>
 	</grid>
-	<confirmpopup id="rowDelete" severity="danger" placement="left"
-				  header="Delete material" defaultFocus="cancel"
+	<confirmpopup id="rowDelete" severity="error" placement="left"
+				  title="Delete material" defaultFocus="cancel"
 				  message="The material is removed from the master data. Delete it?">
 		<attribute name="onOK">
 			org.zkoss.zk.ui.Component row = (org.zkoss.zk.ui.Component) self.getAttribute("row");
@@ -180,7 +180,7 @@
 		</hlayout>
 	</vlayout>
 	<confirmpopup id="leaveForm" severity="warning" placement="right"
-				  header="Unsaved changes" defaultFocus="cancel"
+				  title="Unsaved changes" defaultFocus="cancel"
 				  message="The credit limit was edited. Leave without saving?"
 				  onOK='Clients.showNotification("navigated away, changes dropped")'/>
 
@@ -199,11 +199,11 @@
 		</toolbar>
 	</vlayout>
 	<confirmpopup id="bulkApprove" severity="info" placement="bottom"
-				  header="Approve 12 invoices"
+				  title="Approve 12 invoices"
 				  message="The invoices are posted to the ledger tonight. Approve them?"
 				  onOK='Clients.showNotification("12 invoices approved")'/>
-	<confirmpopup id="bulkReject" severity="danger" placement="bottom"
-				  header="Reject 12 invoices" defaultFocus="cancel"
+	<confirmpopup id="bulkReject" severity="error" placement="bottom"
+				  title="Reject 12 invoices" defaultFocus="cancel"
 				  message="Each supplier is notified by e-mail. Reject them?"
 				  onOK='Clients.showNotification("12 invoices rejected")'/>
 </zk>

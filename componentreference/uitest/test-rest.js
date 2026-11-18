@@ -164,7 +164,7 @@ const FOCUS_IS = which => `(document.activeElement.className || '').indexOf('z-c
 	await withPage(`${BASE}/avatargroup.zul`, async page => {
 		const live = `zkNode('liveGroup')`;
 		const overflowText = `(() => { const o = ${live}.querySelector('.z-avatargroup-overflow'); return o ? o.textContent : null; })()`;
-		check('maxCount hides the extra avatars behind a "+N" indicator',
+		check('maxItems hides the extra avatars behind a "+N" indicator',
 			(await page.eval(overflowText)) === '+1', await page.eval(overflowText));
 
 		await page.click(`byText('.z-button', 'Add a member')`);

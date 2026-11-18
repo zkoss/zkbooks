@@ -33,8 +33,8 @@
 	<badge count="1" severity="info"/>
 	<badge count="2" severity="success"/>
 	<badge count="3" severity="warning"/>
-	<badge count="4" severity="danger"/>
-	<badge count="5" severity="secondary"/>
+	<badge count="4" severity="error"/>
+	<badge count="5" severity="neutral"/>
 
 	<n:h1>Wrap mode</n:h1>
 	with exactly one child, the badge overlays the child at the given placement.
@@ -59,7 +59,7 @@
 
 	<n:h1>Dot</n:h1>
 	the dot mode ignores value/count and shows a small colored dot
-	<badge dot="true" severity="danger" placement="top_right">
+	<badge dot="true" severity="error" placement="top_right">
 		<button label="Messages"/>
 	</badge>
 	<n:h2>Dot severity</n:h2>
@@ -67,8 +67,8 @@
 	<badge dot="true" severity="info"/>
 	<badge dot="true" severity="success"/>
 	<badge dot="true" severity="warning"/>
-	<badge dot="true" severity="danger"/>
-	<badge dot="true" severity="secondary"/>
+	<badge dot="true" severity="error"/>
+	<badge dot="true" severity="neutral"/>
 
 	<n:h1>Live update</n:h1>
 	setCount/setValue re-render the badge, including the transition to and from empty
@@ -110,7 +110,7 @@
 		</hlayout>
 		<hlayout valign="middle">
 			<label value="Failed imports" hflex="1"/>
-			<badge count="128" max="99" severity="danger"/>
+			<badge count="128" max="99" severity="error"/>
 		</hlayout>
 		<hlayout valign="middle">
 			<label value="Archive" hflex="1"/>
@@ -121,7 +121,7 @@
 	<n:h2>Notification bell</n:h2>
 	the dot says "something is new" without committing to a number
 	<toolbar>
-		<badge dot="true" severity="danger" placement="top_right">
+		<badge dot="true" severity="error" placement="top_right">
 			<toolbarbutton iconSclass="z-icon-bell" tooltiptext="Notifications"/>
 		</badge>
 		<badge dot="true" severity="info" placement="top_right">
@@ -156,7 +156,7 @@
 			<row>
 				<label value="SO-2026-0916"/>
 				<label value="Initech"/>
-				<badge value="PAYMENT FAILED" severity="danger"/>
+				<badge value="PAYMENT FAILED" severity="error"/>
 			</row>
 		</rows>
 	</grid>
@@ -170,7 +170,7 @@
 		<badge count="0" placement="top_right">
 			<toolbarbutton label="Export queue"/>
 		</badge>
-		<badge count="0" showZero="true" severity="secondary" placement="top_right">
+		<badge count="0" showZero="true" severity="neutral" placement="top_right">
 			<toolbarbutton label="Reconciliation"/>
 		</badge>
 	</toolbar>

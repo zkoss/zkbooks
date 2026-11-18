@@ -14,8 +14,8 @@
 	<chip label="Info" severity="info"/>
 	<chip label="Success" severity="success"/>
 	<chip label="Warning" severity="warning"/>
-	<chip label="Danger" severity="danger"/>
-	<chip label="Secondary" severity="secondary"/>
+	<chip label="Error" severity="error"/>
+	<chip label="Neutral" severity="neutral"/>
 
 	<n:h1>Size</n:h1>
 	<chip label="Small" size="small"/>
@@ -38,8 +38,8 @@
 	<chip label="Jane Chen" image="/images/avatar1.png" rounded="true"/>
 	<chip label="Mark Lee" image="/images/avatar2.png" rounded="true"/>
 	<chip label="Attachment" iconSclass="z-icon-paperclip"/>
-	<chip label="Overdue" iconSclass="z-icon-clock" severity="danger"/>
-	<chip iconSclass="z-icon-filter" severity="secondary"/>
+	<chip label="Overdue" iconSclass="z-icon-clock" severity="error"/>
+	<chip iconSclass="z-icon-filter" severity="neutral"/>
 
 	<n:h1>Closable</n:h1>
 	the close button fires onClose, and the default Chip.onClose handler detaches the chip -
@@ -54,7 +54,7 @@
 	a listener runs before the default handler, so the chip is still detached afterwards.
 	This is the usual filter-chip pattern: the listener updates the model, the default
 	handler removes the chip.
-	<chip label="Listener, then detached" closable="true" severity="secondary">
+	<chip label="Listener, then detached" closable="true" severity="neutral">
 		<attribute name="onClose">
 			Clients.showNotification("onClose fired on " + self.getLabel()
 					+ ", the default handler detaches it", "info", null, "end_center", 3000);
@@ -99,7 +99,7 @@
 	</vlayout>
 
 	<n:h2>Priority and labels on a ticket row</n:h2>
-	severity maps onto the business meaning: danger for P1, warning for P2, secondary for tags
+	severity maps onto the business meaning: error for P1, warning for P2, neutral for tags
 	<grid width="600px">
 		<columns>
 			<column label="Ticket" width="110px"/>
@@ -111,8 +111,8 @@
 				<label value="SD-1042"/>
 				<label value="Invoice export fails"/>
 				<hlayout>
-					<chip label="P1" severity="danger" size="small"/>
-					<chip label="billing" severity="secondary" size="small"/>
+					<chip label="P1" severity="error" size="small"/>
+					<chip label="billing" severity="neutral" size="small"/>
 				</hlayout>
 			</row>
 			<row>
@@ -120,7 +120,7 @@
 				<label value="Add tax code to the PO form"/>
 				<hlayout>
 					<chip label="P2" severity="warning" size="small"/>
-					<chip label="enhancement" severity="secondary" size="small"/>
+					<chip label="enhancement" severity="neutral" size="small"/>
 				</hlayout>
 			</row>
 			<row>
@@ -128,7 +128,7 @@
 				<label value="Warehouse report timeout"/>
 				<hlayout>
 					<chip label="P3" severity="info" size="small"/>
-					<chip label="performance" severity="secondary" size="small"/>
+					<chip label="performance" severity="neutral" size="small"/>
 				</hlayout>
 			</row>
 		</rows>
@@ -181,7 +181,7 @@
 			<chip label="ORDER_READ" disabled="true" size="small"/>
 			<chip label="ORDER_WRITE" disabled="true" size="small"/>
 			<chip label="LEDGER_READ" disabled="true" size="small"/>
-			<chip label="ADMIN" disabled="true" size="small" severity="danger"/>
+			<chip label="ADMIN" disabled="true" size="small" severity="error"/>
 		</hlayout>
 		<label value="Managed by the identity provider" style="color:#666"/>
 	</vlayout>

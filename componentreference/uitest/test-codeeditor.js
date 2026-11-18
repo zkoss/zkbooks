@@ -65,7 +65,7 @@ const typeInto = async (page, text) => {
 			tab8 === '8' && tab4 === '4', `tabSize=${tab8} vs default ${tab4}`);
 
 		// ------------------------------------------------- theme
-		check('theme="dark" adds the z-codeeditor-dark modifier',
+		check('colorScheme="dark" adds the z-codeeditor-dark modifier',
 			await page.eval(`${EDITORS}[3].classList.contains('z-codeeditor-dark')`));
 		const darkBg = await page.eval(
 			`getComputedStyle(${EDITORS}[3].querySelector('.cm-editor')).backgroundColor`);
@@ -125,7 +125,7 @@ const typeInto = async (page, text) => {
 
 		// ------------------------------------------------- client-side API
 		await page.click(`byText('.z-button', 'dark')`);
-		check('client setTheme("dark") repaints without a server round-trip',
+		check('client setColorScheme("dark") repaints without a server round-trip',
 			await page.eval(`zkNode('clientSide').classList.contains('z-codeeditor-dark')`));
 		await page.click(`byText('.z-button', 'gutter off')`);
 		check('client setLineNumbers(false) drops the gutter',
@@ -134,7 +134,7 @@ const typeInto = async (page, text) => {
 		check('client setLineNumbers(true) brings it back',
 			await page.eval(`!!zkNode('clientSide').querySelector('.cm-gutters')`));
 		await page.click(`byText('.z-button', 'light')`);
-		check('client setTheme("light") removes the dark modifier',
+		check('client setColorScheme("light") removes the dark modifier',
 			!(await page.eval(`zkNode('clientSide').classList.contains('z-codeeditor-dark')`)));
 
 		// ------------------------------------------------- data binding
