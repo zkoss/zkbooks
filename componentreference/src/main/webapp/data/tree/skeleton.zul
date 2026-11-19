@@ -1,0 +1,26 @@
+<zk xmlns:h="native">
+    <h:p>
+        The tree shows a skeleton placeholder until its data is loaded. The timer stands in for a
+        slow query: when it fires, the skeleton is cleared and the nodes become visible.
+        Click Reload to show the placeholder again. The placeholder is drawn by ZK PE.
+    </h:p>
+    <button id="reload" label="Reload"
+            onClick='tree.setSkeleton("rect"); loader.start();'/>
+    <tree id="tree" skeleton="rect" width="400px" style="margin-top: 8px">
+        <treecols>
+            <treecol label="Name"/>
+            <treecol label="Size"/>
+        </treecols>
+        <treechildren>
+            <treeitem open="true">
+                <treerow><treecell label="src"/><treecell label=""/></treerow>
+                <treechildren>
+                    <treeitem><treerow><treecell label="index.zul"/><treecell label="2 KB"/></treerow></treeitem>
+                    <treeitem><treerow><treecell label="style.css"/><treecell label="1 KB"/></treerow></treeitem>
+                </treechildren>
+            </treeitem>
+            <treeitem><treerow><treecell label="pom.xml"/><treecell label="4 KB"/></treerow></treeitem>
+        </treechildren>
+    </tree>
+    <timer id="loader" delay="2000" onTimer='tree.setSkeleton(null)'/>
+</zk>

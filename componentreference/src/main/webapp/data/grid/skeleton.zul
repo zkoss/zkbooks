@@ -1,0 +1,22 @@
+<zk xmlns:h="native">
+    <h:p>
+        The grid shows a skeleton placeholder until its data is loaded. The timer stands in for a
+        slow query: when it fires, the skeleton is cleared and the rows become visible.
+        Click Reload to show the placeholder again. The placeholder is drawn by ZK PE.
+    </h:p>
+    <button id="reload" label="Reload"
+            onClick='grid.setSkeleton("rect"); loader.start();'/>
+    <grid id="grid" skeleton="rect" width="400px" style="margin-top: 8px">
+        <columns>
+            <column label="Name"/>
+            <column label="Email"/>
+            <column label="Department"/>
+        </columns>
+        <rows>
+            <row><label value="Alice"/><label value="alice@example.com"/><label value="Engineering"/></row>
+            <row><label value="Bob"/><label value="bob@example.com"/><label value="Design"/></row>
+            <row><label value="Carol"/><label value="carol@example.com"/><label value="Marketing"/></row>
+        </rows>
+    </grid>
+    <timer id="loader" delay="2000" onTimer='grid.setSkeleton(null)'/>
+</zk>
