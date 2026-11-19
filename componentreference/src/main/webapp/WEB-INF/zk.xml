@@ -20,4 +20,7 @@
         <name>org.zkoss.gmaps.apiKey</name>
         <value>your_key</value>
     </library-property>
+    <listener>
+        <listener-class>org.zkoss.clientbind.BinderPropertiesRenderer</listener-class>
+    </listener>
 </zk>

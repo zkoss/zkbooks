@@ -59,6 +59,11 @@
 			<artifactId>zhtml</artifactId>
 			<version>${project.version}</version>
 		</dependency>
+		<dependency>
+			<groupId>org.zkoss.zk</groupId>
+			<artifactId>client-bind</artifactId>
+			<version>${project.version}</version>
+		</dependency>
 <!--
 		<dependency>
 			<groupId>org.zkoss.zk</groupId>

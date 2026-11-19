@@ -125,7 +125,7 @@ public class FragmentVM {
         editExpense = null;
     }
 
-    private class Expense {
+    public class Expense {
 
         private Integer id;
 
@@ -151,6 +151,26 @@ public class FragmentVM {
 
         public int getAmount() {
             return amount;
+        }
+
+        public void setAmount(int amount) {
+            this.amount = amount;
+        }
+
+        public Integer getId() {
+            return id;
+        }
+
+        public String getDate() {
+            return date;
+        }
+
+        public String getCategory() {
+            return category;
+        }
+
+        public void setCategory(String category) {
+            this.category = category;
         }
     }
 

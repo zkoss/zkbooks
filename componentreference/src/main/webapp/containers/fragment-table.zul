@@ -1,130 +1,114 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" ?>
-<nodom viewModel="@id('vm') @init('org.zkoss.reference.component.misc.FragmentVM')">
-  <fragment id="fg" exps="@bind(vm.expenses)" toggleEdit="@bind(vm.toggleEdit)" newExp="@bind(vm.newExpense)" editExp="@bind(vm.editExpense)" total="@bind(vm.totalExpenses)"><![CDATA[
-		<div class="container">
-			<div>
-				<h1 class="heading">ZK Client Binding with Fragment</h1>
-			</div>
-			<div class="row">
-				<div class="col-xs-6 col-md-5 col-md-offset-1 list-group">
-					<forEach items="@load(exps)" begin="0" end="" step="1" varStatus="s">
+<zk xmlns:n="xhtml">
+<!-- Client MVVM replaces the removed fragment component: native HTML bound to a ViewModel on the client. -->
+<div apply="org.zkoss.clientbind.ClientBindComposer" viewModel="@id('vm') @init('org.zkoss.reference.component.misc.FragmentVM')">
+		<n:div class="container">
+			<n:div>
+				<n:h1 class="heading">ZK Client Binding with Fragment</n:h1>
+			</n:div>
+			<n:div class="row">
+				<div sclass="col-xs-6 col-md-5 col-md-offset-1 list-group">
+					<forEach items="@load(vm.expenses)" varStatus="s">
 						<if test="@load(s.first)">
-							<div class="headerFooter row list-group-item">
-								<div class="col-xs-4">
-									<span>Date</span>
-								</div>
-								<div class="col-xs-4">
-									<span>Category</span>
-								</div>
-								<div class="col-xs-3">
-									<span>Amount</span>
-								</div>
-								<div class="col-xs-1">
-									<span>Edit</span>
-								</div>
-							</div>
+							<n:div class="headerFooter row list-group-item">
+								<n:div class="col-xs-4">
+									<n:span>Date</n:span>
+								</n:div>
+								<n:div class="col-xs-4">
+									<n:span>Category</n:span>
+								</n:div>
+								<n:div class="col-xs-3">
+									<n:span>Amount</n:span>
+								</n:div>
+								<n:div class="col-xs-1">
+									<n:span>Edit</n:span>
+								</n:div>
+							</n:div>
 						</if>
-						<if test="@load(editExp.id != each.id)">
-							<div class="eachrow row list-group-item" onClick="@command('toggleEditMethod', id = each.id)">
-								<div class="col-xs-4">
-									<span textContent="@load(each.date)"/>
-								</div>
-								<div class="col-xs-4">
-									<span textContent="@load(each.category)"/>
-								</div>
-								<div class="col-xs-3">
-									<span textContent="@load(each.amount)"/>
-								</div>
-								<div class="col-xs-1">
-									<span class="glyphicon glyphicon-edit"/>
-								</div>
-							</div>
-						</if>
-						<if test="@load(editExp.id == each.id)">
-							<div class="row list-group-item" onClick="@command('toggleEditMethod', id = each.id)" style="background-color: #ccc;">
-								<div class="col-xs-4">
-									<span textContent="@load(each.date)"/>
-								</div>
-								<div class="col-xs-4">
-									<span textContent="@load(each.category)"/>
-								</div>
-								<div class="col-xs-3">
-									<span textContent="@load(each.amount)"/>
-								</div>
-								<div class="col-xs-1">
-									<span class="glyphicon glyphicon-edit"/>
-								</div>
-							</div>
-						</if>
+						<n:div class="@load((vm.editExpense.id == each.id) ? 'row list-group-item' : 'eachrow row list-group-item')"
+							   style="@load((vm.editExpense.id == each.id) ? 'background-color: #ccc;' : '')"
+							   onClick="@command('toggleEditMethod', id = each.id)">
+							<n:div class="col-xs-4">
+								<n:span textContent="@load(each.date)"/>
+							</n:div>
+							<n:div class="col-xs-4">
+								<n:span textContent="@load(each.category)"/>
+							</n:div>
+							<n:div class="col-xs-3">
+								<n:span textContent="@load(each.amount)"/>
+							</n:div>
+							<n:div class="col-xs-1">
+								<n:span class="glyphicon glyphicon-edit"/>
+							</n:div>
+						</n:div>
 						<if test="@load(s.last)">
-							<div class="headerFooter row list-group-item">
-								<div class="col-xs-4">
-									<span>Total</span>
-								</div>
-								<div class="col-xs-4">
-								</div>
-								<div class="col-xs-3">
-									<span textContent="@load(total)"/>
-								</div>
-								<div class="col-xs-1">
-								</div>
-							</div>
+							<n:div class="headerFooter row list-group-item">
+								<n:div class="col-xs-4">
+									<n:span>Total</n:span>
+								</n:div>
+								<n:div class="col-xs-4">
+								</n:div>
+								<n:div class="col-xs-3">
+									<n:span textContent="@load(vm.totalExpenses)"/>
+								</n:div>
+								<n:div class="col-xs-1">
+								</n:div>
+							</n:div>
 						</if>
 					</forEach>
 				</div>
-				<div class="col-xs-6 col-md-5">
-					<if test="@load(toggleEdit == false)">
-						<form class="form-horizontal">
-							<div class="form-group">
-								<label class="col-xs-2 control-label">Date</label>
-								<div class="col-xs-10">
-									<p class="form-control-static"><span textContent="@load(newExp.date)"/></p>
-								</div>
-							</div>
-							<div class="form-group">
-								<label for="inputPassword" class="col-xs-2 control-label">Category</label>
-								<div class="col-xs-10">
-									<input type="text" class="form-control" placeholder="category" value="@bind(newExp.category)"/>
-								</div>
-							</div>
-							<div class="form-group">
-								<label for="inputPassword" class="col-xs-2 control-label">Amount</label>
-								<div class="col-xs-10">
-									<input type="text" class="form-control" placeholder="amount" value="@bind(newExp.amount)"/>
-								</div>
-							</div>
-						</form>
-						<button class="formBtn btn btn-primary" onClick="@command('submitNewExpense')">ADD</button>
+				<div sclass="col-xs-6 col-md-5">
+					<if test="@load(!vm.toggleEdit)">
+						<n:form class="form-horizontal">
+							<n:div class="form-group">
+								<n:label class="col-xs-2 control-label">Date</n:label>
+								<n:div class="col-xs-10">
+									<n:p class="form-control-static"><n:span textContent="@load(vm.newExpense.date)"/></n:p>
+								</n:div>
+							</n:div>
+							<n:div class="form-group">
+								<n:label for="inputPassword" class="col-xs-2 control-label">Category</n:label>
+								<n:div class="col-xs-10">
+									<textbox sclass="form-control" placeholder="category" value="@bind(vm.newExpense.category)"/>
+								</n:div>
+							</n:div>
+							<n:div class="form-group">
+								<n:label for="inputPassword" class="col-xs-2 control-label">Amount</n:label>
+								<n:div class="col-xs-10">
+									<textbox sclass="form-control" placeholder="amount" value="@bind(vm.newExpense.amount)"/>
+								</n:div>
+							</n:div>
+						</n:form>
+						<button sclass="formBtn btn btn-primary" label="ADD" onClick="@command('submitNewExpense')"/>
 					</if>
-					<if test="@load(toggleEdit == true)">
-						<form class="form-horizontal">
-							<div class="form-group">
-								<label class="col-xs-2 control-label">Date</label>
-								<div class="col-xs-10">
-									<p class="form-control-static"><span textContent="@bind(editExp.date)"/></p>
-								</div>
-							</div>
-							<div class="form-group">
-								<label for="inputPassword" class="col-xs-2 control-label">Category</label>
-								<div class="col-xs-10">
-									<input type="text" class="form-control" placeholder="category" value="@bind(editExp.category)"/>
-								</div>
-							</div>
-							<div class="form-group">
-								<label for="inputPassword" class="col-xs-2 control-label">Amount</label>
-								<div class="col-xs-10">
-									<input type="text" class="form-control" placeholder="amount" value="@bind(editExp.amount)"/>
-								</div>
-							</div>
-						</form>
-						<button class="formBtn btn btn-primary" onClick="@command('submitEditExpense')">EDIT</button>
-						<button class="formBtn btn btn-danger" onClick="@command('addExpense')">CANCEL</button>
+					<if test="@load(vm.toggleEdit)">
+						<n:form class="form-horizontal">
+							<n:div class="form-group">
+								<n:label class="col-xs-2 control-label">Date</n:label>
+								<n:div class="col-xs-10">
+									<n:p class="form-control-static"><n:span textContent="@bind(vm.editExpense.date)"/></n:p>
+								</n:div>
+							</n:div>
+							<n:div class="form-group">
+								<n:label for="inputPassword" class="col-xs-2 control-label">Category</n:label>
+								<n:div class="col-xs-10">
+									<textbox sclass="form-control" placeholder="category" value="@bind(vm.editExpense.category)"/>
+								</n:div>
+							</n:div>
+							<n:div class="form-group">
+								<n:label for="inputPassword" class="col-xs-2 control-label">Amount</n:label>
+								<n:div class="col-xs-10">
+									<textbox sclass="form-control" placeholder="amount" value="@bind(vm.editExpense.amount)"/>
+								</n:div>
+							</n:div>
+						</n:form>
+						<button sclass="formBtn btn btn-primary" label="EDIT" onClick="@command('submitEditExpense')"/>
+						<button sclass="formBtn btn btn-danger" label="CANCEL" onClick="@command('addExpense')"/>
 					</if>
 				</div>
-			</div>
-		</div>
-		<zk>
-		</zk>
-	]]></fragment>
-</nodom>
+			</n:div>
+		</n:div>
+	
+</div>
+</zk>

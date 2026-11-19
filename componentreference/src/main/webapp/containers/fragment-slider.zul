@@ -1,15 +1,12 @@
-<zk xmlns:n="native">
+<zk xmlns:n="xhtml">
     <div id="root" width="500px" style="margin:100px auto 0px auto"
-         viewModel="@id('vm')@init('org.zkoss.reference.component.misc.SliderViewModel')">
+         apply="org.zkoss.clientbind.ClientBindComposer" viewModel="@id('vm')@init('org.zkoss.reference.component.misc.SliderViewModel')">
         <style src="slider.css"/>
-        <fragment value="@bind(vm.value)" ><![CDATA[
-            <div style="margin:15px">
-			<input type="range" min="0" max="50" value="@bind(value)" />
-                <div style="margin:10px auto 0px auto; width:30px" >
-                    <span textContent="@load(value)" style="font-size:36px; margin-left: 5px"/>
-                </div>
-			</div>
-		]]>
-        </fragment>
+        <n:div style="margin:15px">
+            <slider maxpos="50" curpos="@bind(vm.value)" hflex="1"/>
+            <n:div style="margin:10px auto 0px auto; width:30px">
+                <n:span textContent="@load(vm.value)" style="font-size:36px; margin-left: 5px"/>
+            </n:div>
+        </n:div>
     </div>
 </zk>
