@@ -1,4 +1,5 @@
-// data/{grid,listbox,tree}/skeleton.zul - skeleton placeholder on the three data components.
+// data/{listbox,tree}/skeleton.zul - skeleton placeholder on listbox and tree.
+// Grid is covered by test-grid-skeleton-loading.js.
 // Checks the rendered placeholder classes and that a cell is hidden, not just the attribute.
 const { launch, withPage, check, report, summary } = require('./cdp');
 const BASE = (process.env.ZK_BASE || 'http://localhost:8090/component') + '/data';
@@ -10,7 +11,6 @@ const cellHidden = (sel, cell) =>
 	`getComputedStyle(document.querySelector('${sel} ${cell}')).visibility === 'hidden'`;
 
 const PAGES = [
-	{ name: 'grid', root: '.z-grid', cell: '.z-row .z-label' },
 	{ name: 'listbox', root: '.z-listbox', cell: '.z-listcell' },
 	{ name: 'tree', root: '.z-tree', cell: '.z-treecell' },
 ];
@@ -43,7 +43,7 @@ const PAGES = [
 		});
 	}
 
-	report('skeleton.zul (grid, listbox, tree)');
+	report('skeleton.zul (listbox, tree)');
 
 	chrome.kill();
 	process.exit(summary());
