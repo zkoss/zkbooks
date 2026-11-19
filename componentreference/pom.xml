@@ -69,7 +69,7 @@
 		<dependency>
 			<groupId>org.zkoss.zkforge</groupId>
 			<artifactId>gmapsz</artifactId>
-			<version>4.0.0</version>
+			<version>5.0.0-FL-2024-12-23</version>
 			<exclusions>
 				<exclusion>
 					<groupId>org.zkoss.common</groupId>

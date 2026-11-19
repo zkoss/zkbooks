@@ -40,17 +40,17 @@
     </window>
 
     <n:h1>Heights and Widths</n:h1>
-    <hbox width="100%" height="100px" widths="10%,20%,30%,40%" pack="stretch">
-        <label value="10%"/>
-        <label value="20%"/>
-        <label value="30%"/>
-        <label value="40%"/>
+    <hbox width="100%" height="100px" pack="stretch">
+        <cell width="10%"><label value="10%"/></cell>
+        <cell width="20%"><label value="20%"/></cell>
+        <cell width="30%"><label value="30%"/></cell>
+        <cell width="40%"><label value="40%"/></cell>
     </hbox>
-    <vbox width="100%" height="500px" heights="10%,20%,30%,40%" pack="stretch">
-        <label value="10%"/>
-        <label value="20%"/>
-        <label value="30%"/>
-        <label value="40%"/>
+    <vbox width="100%" height="500px" pack="stretch">
+        <cell height="10%"><label value="10%"/></cell>
+        <cell height="20%"><label value="20%"/></cell>
+        <cell height="30%"><label value="30%"/></cell>
+        <cell height="40%"><label value="40%"/></cell>
     </vbox>
 
     <n:h1>Align and Pack</n:h1>
