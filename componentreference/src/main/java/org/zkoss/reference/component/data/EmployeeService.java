@@ -1,4 +1,4 @@
-package org.zkoss.reference.component.data.grid;
+package org.zkoss.reference.component.data;
 
 import java.util.ArrayList;
 import java.util.List;

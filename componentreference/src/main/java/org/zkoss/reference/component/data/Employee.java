@@ -1,4 +1,4 @@
-package org.zkoss.reference.component.data.grid;
+package org.zkoss.reference.component.data;
 
 public class Employee {
     private final int id;

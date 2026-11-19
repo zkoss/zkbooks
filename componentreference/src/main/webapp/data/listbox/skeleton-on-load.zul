@@ -1,0 +1,30 @@
+<zk xmlns:h="native">
+    <h:p>
+        Loading a large result when the page opens. Querying in the composer while the page is being
+        created would hold the whole page until the query returns, so the user would never see the
+        skeleton. Instead the page is sent with an empty listbox in skeleton mode, and the composer echoes
+        an onLoadData event. The client sends it back after rendering the page; that second request
+        runs the query (about 1.5 seconds for 10,000 rows here) and clears the skeleton.
+        Reload the browser page to see it again. The placeholder is drawn by ZK PE.
+    </h:p>
+    <div apply="org.zkoss.reference.component.data.listbox.SkeletonOnLoadComposer">
+        <listbox id="listbox" skeleton="rect" height="400px" width="600px">
+            <!-- render only the rows in view; without it all 10,000 rows are drawn at once -->
+            <custom-attributes org.zkoss.zul.listbox.rod="true"/>
+            <listhead>
+                <listheader label="ID" width="80px"/>
+                <listheader label="Name"/>
+                <listheader label="Department"/>
+                <listheader label="Email"/>
+            </listhead>
+            <template name="model">
+                <listitem>
+                    <listcell label="${each.id}"/>
+                    <listcell label="${each.name}"/>
+                    <listcell label="${each.department}"/>
+                    <listcell label="${each.email}"/>
+                </listitem>
+            </template>
+        </listbox>
+    </div>
+</zk>

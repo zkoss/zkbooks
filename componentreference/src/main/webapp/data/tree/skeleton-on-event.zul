@@ -1,0 +1,25 @@
+<zk xmlns:h="native">
+    <h:p>
+        Loading a large result after a user action. Clicking Load turns the skeleton on and echoes an
+        onLoadData event. The response draws the placeholder first; the client then sends onLoadData
+        back, and that request runs the query (about 1.5 seconds for 10,000 employees here, grouped by
+        department) and clears the skeleton. The placeholder is drawn by ZK PE.
+    </h:p>
+    <div apply="org.zkoss.reference.component.data.tree.SkeletonOnEventComposer">
+        <button id="load" label="Load"/>
+        <tree id="tree" height="400px" width="600px" style="margin-top: 8px">
+            <treecols>
+                <treecol label="Name"/>
+                <treecol label="Email"/>
+            </treecols>
+            <template name="model">
+                <treeitem>
+                    <treerow>
+                        <treecell label="${each.leaf ? each.data.name : each.data}"/>
+                        <treecell label="${each.leaf ? each.data.email : null}"/>
+                    </treerow>
+                </treeitem>
+            </template>
+        </tree>
+    </div>
+</zk>

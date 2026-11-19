@@ -1,0 +1,30 @@
+<zk xmlns:h="native">
+    <h:p>
+        Loading a large result after a user action. Clicking Load turns the skeleton on and echoes an
+        onLoadData event. The response draws the placeholder first; the client then sends onLoadData
+        back, and that request runs the query (about 1.5 seconds for 10,000 rows here) and clears the
+        skeleton. The placeholder is drawn by ZK PE.
+    </h:p>
+    <div apply="org.zkoss.reference.component.data.listbox.SkeletonOnEventComposer">
+        <button id="load" label="Load"/>
+        <listbox id="listbox" height="400px" width="600px" style="margin-top: 8px"
+              emptyMessage="Click Load to query the employees.">
+            <!-- render only the rows in view; without it all 10,000 rows are drawn at once -->
+            <custom-attributes org.zkoss.zul.listbox.rod="true"/>
+            <listhead>
+                <listheader label="ID" width="80px"/>
+                <listheader label="Name"/>
+                <listheader label="Department"/>
+                <listheader label="Email"/>
+            </listhead>
+            <template name="model">
+                <listitem>
+                    <listcell label="${each.id}"/>
+                    <listcell label="${each.name}"/>
+                    <listcell label="${each.department}"/>
+                    <listcell label="${each.email}"/>
+                </listitem>
+            </template>
+        </listbox>
+    </div>
+</zk>
