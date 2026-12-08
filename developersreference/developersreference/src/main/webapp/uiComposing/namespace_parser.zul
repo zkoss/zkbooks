@@ -1,0 +1,4 @@
+<window xmlns:u="http://example.com/ns/upper" xmlns:d="http://example.com/ns/plain">
+	<label u:value="hello"/>
+	<label d:value="hello"/>
+</window>
