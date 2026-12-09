@@ -1,0 +1,18 @@
+<zk>
+	<zscript language="Java"><![CDATA[
+		import org.zkoss.zk.device.Devices;
+		String devClass = Devices.getDevice("superajax").getClass().getName();
+		String devMsg = Devices.getUnavailableMessage("superajax");
+		String pushClass = Devices.getServerPushClass("superajax");
+		String ajaxPush = Devices.getServerPushClass("ajax");
+	]]></zscript>
+	<zscript language="SuperJava">hello from SuperJava</zscript>
+	<zscript language="superjava">hello lower</zscript>
+	<vlayout>
+		<label id="l1" value="${devClass}"/>
+		<label id="l2" value="${devMsg}"/>
+		<label id="l3" value="${pushClass}"/>
+		<label id="l4" value="${ajaxPush}"/>
+		<label id="l5" value="${superJavaResult}"/>
+	</vlayout>
+</zk>

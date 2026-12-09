@@ -45,6 +45,16 @@
 		<value>true</value>
 	</library-property>
 
+	<device-config>
+		<device-type>superajax</device-type>
+		<device-class>org.zkoss.reference.developer.config.MyDevice</device-class>
+		<unavailable-message>error message</unavailable-message>
+		<server-push-class>org.zkoss.reference.developer.config.MyServerPush</server-push-class>
+	</device-config>
+	<zscript-config>
+		<language-name>SuperJava</language-name>
+		<interpreter-class>org.zkoss.reference.developer.config.MySuperJavaInterpreter</interpreter-class>
+	</zscript-config>
 	<listener>
 		<listener-class>org.zkoss.zkmax.au.InaccessibleWidgetBlockService$DesktopInit</listener-class>
 	</listener>
