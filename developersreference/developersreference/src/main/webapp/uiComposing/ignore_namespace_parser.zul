@@ -1,0 +1,5 @@
+<window id="win" xml:id="meta-id" xml:lang="en" xmlns:meta="urn:example:meta">
+	<label value="real" meta:value="hint"/>
+	<separator/>
+	<label value="window id: ${self.parent.id}"/>
+</window>

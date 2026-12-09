@@ -54,6 +54,9 @@
 	<listener>
 		<listener-class>org.zkoss.reference.developer.uicomposing.UpperCaseNamespaceParser</listener-class>
 	</listener>
+	<listener>
+		<listener-class>org.zkoss.reference.developer.uicomposing.IgnoreForeignNamespaceParser</listener-class>
+	</listener>
 	<!-- [ZK EE]
 		Turn on if you use InaccessibleWidgetBlockService (IWBS) and
 		want to block only particular events.
