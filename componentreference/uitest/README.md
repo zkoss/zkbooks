@@ -13,7 +13,7 @@ Not wired into Maven: no `mvn test` phase, no dependencies, nothing to install. 
 ```bash
 # 1. serve the pages
 cd componentreference
-withjdk.sh 11 mvn jetty:run -Djetty.port=8090 -Dhttps.port=8453
+withjdk.sh 17 mvn jetty:run -Djetty.port=8090 -Dhttps.port=8453
 
 # 2. in another shell
 cd componentreference/uitest
