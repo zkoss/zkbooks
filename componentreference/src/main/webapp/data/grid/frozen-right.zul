@@ -1,0 +1,47 @@
+<!--
+Frozen on the right: rightColumns keeps the last N columns in place while the others scroll.
+Since ZK 11.0.0 it is available in CE, PE and EE (EE only before 11).
+-->
+<zk>
+    <grid width="600px">
+        <frozen columns="1" rightColumns="1"/>
+        <columns>
+            <column width="80px" label="ID"/>
+            <column width="200px" label="Summary"/>
+            <column width="300px" label="Detail"/>
+            <column width="120px" label="Group"/>
+            <column width="100px" label="Status"/>
+            <column width="100px" label="Assignee"/>
+            <column width="90px" label="Action"/>
+        </columns>
+        <rows>
+            <row>
+                <cell>0001</cell>
+                <cell>Fix login issue</cell>
+                <cell>Login does not work at all</cell>
+                <cell>Account</cell>
+                <cell>closed</cell>
+                <cell>Bob</cell>
+                <button label="Edit" sclass="z-button-text"/>
+            </row>
+            <row>
+                <cell>0002</cell>
+                <cell>Button style broken</cell>
+                <cell>Check main.css</cell>
+                <cell>Styling</cell>
+                <cell>open</cell>
+                <cell>Alice</cell>
+                <button label="Edit" sclass="z-button-text"/>
+            </row>
+            <row>
+                <cell>0003</cell>
+                <cell>Search result incomplete</cell>
+                <cell>Search service returns incomplete result</cell>
+                <cell>Service</cell>
+                <cell>open</cell>
+                <cell>Bob</cell>
+                <button label="Edit" sclass="z-button-text"/>
+            </row>
+        </rows>
+    </grid>
+</zk>

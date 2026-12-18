@@ -1,0 +1,23 @@
+<!--
+In a collapsed Navbar, the pointer over a top-level nav item shows the item's label.
+Since ZK 11.0.0, press Escape to hide the label without moving the pointer
+(WCAG 1.4.13 Content on Hover or Focus).
+-->
+<zk xmlns:n="native">
+    <n:p>Hover over an icon to see its label, then press Escape to hide it.</n:p>
+    <checkbox label="Collapsed" checked="true" onCheck="sidebar.setCollapsed(self.isChecked())"/>
+    <!-- The theme gives a collapsed navbar no width of its own: it takes the width of its
+         container or of an explicit width. An hlayout sizes its children to their content,
+         and hflex="min" sizes the expanded navbar to its labels. -->
+    <hlayout>
+        <navbar id="sidebar" orient="vertical" collapsed="true" hflex="min">
+            <navitem label="Home" iconSclass="z-icon-home"/>
+            <navitem label="Inbox" iconSclass="z-icon-inbox"/>
+            <nav label="Reports" iconSclass="z-icon-bar-chart">
+                <navitem label="Sales"/>
+                <navitem label="Inventory"/>
+            </nav>
+            <navitem label="Settings" iconSclass="z-icon-cog"/>
+        </navbar>
+    </hlayout>
+</zk>

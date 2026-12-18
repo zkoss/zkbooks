@@ -1,0 +1,27 @@
+<!--
+Combobutton: a button with a drop-down popup.
+With autodrop="true" the popup drops down when the pointer moves over the drop-down button.
+Since ZK 11.0.0, press Escape to close it without moving the pointer or the focus
+(WCAG 1.4.13 Content on Hover or Focus).
+-->
+<zk xmlns:n="native">
+    <n:h3>Basic</n:h3>
+    <combobutton label="Save" onClick='result.setValue("Save clicked")'>
+        <menupopup>
+            <menuitem label="Save as Draft" onClick='result.setValue("Save as Draft")'/>
+            <menuitem label="Save and Close" onClick='result.setValue("Save and Close")'/>
+        </menupopup>
+    </combobutton>
+
+    <n:h3>autodrop, closed with Escape</n:h3>
+    <n:p>Move the pointer over the arrow to drop the popup down, then press Escape to close it.</n:p>
+    <combobutton label="Export" autodrop="true"
+                 onClick='result.setValue("Export clicked")'>
+        <menupopup>
+            <menuitem label="Export as PDF" onClick='result.setValue("Export as PDF")'/>
+            <menuitem label="Export as Excel" onClick='result.setValue("Export as Excel")'/>
+        </menupopup>
+    </combobutton>
+    <separator/>
+    <label id="result"/>
+</zk>

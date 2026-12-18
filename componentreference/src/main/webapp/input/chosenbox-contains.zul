@@ -1,0 +1,26 @@
+<!--
+Since ZK 11.0.0:
+- the custom attribute org.zkoss.zul.chosenbox.filterLogic="contains" matches text anywhere in an option (EE)
+- inputAttributes sets HTML attributes on the input element users type in
+-->
+<zk xmlns:n="native">
+    <zscript><![CDATA[
+        ListModelList countries = new ListModelList(new String[] {
+            "Finland", "Iceland", "Ireland", "Netherlands", "New Zealand",
+            "Poland", "Switzerland", "Thailand", "Japan", "Germany"});
+    ]]></zscript>
+
+    <n:h3>Default: starts with</n:h3>
+    <n:p>Type "land": nothing matches, because no option starts with it.</n:p>
+    <chosenbox model="${countries}" width="400px"/>
+
+    <n:h3>Contains filtering</n:h3>
+    <n:p>Type "land": Finland, Iceland, Ireland, Netherlands, New Zealand, Poland, Switzerland and Thailand all match.</n:p>
+    <chosenbox model="${countries}" width="400px">
+        <custom-attributes org.zkoss.zul.chosenbox.filterLogic="contains"/>
+    </chosenbox>
+
+    <n:h3>inputAttributes</n:h3>
+    <n:p>The input element gets autocomplete="country-name" (WCAG 1.3.5 Identify Input Purpose).</n:p>
+    <chosenbox model="${countries}" width="400px" inputAttributes="autocomplete=country-name"/>
+</zk>

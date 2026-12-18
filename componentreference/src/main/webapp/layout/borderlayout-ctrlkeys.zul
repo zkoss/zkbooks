@@ -1,0 +1,39 @@
+<!--
+Since ZK 11.0.0, Borderlayout extends XulElement, so it accepts ctrlKeys / onCtrlKey,
+context, popup and tooltip directly.
+-->
+<zk xmlns:n="native">
+    <n:h3>ctrlKeys and onCtrlKey</n:h3>
+    <n:p>Focus any textbox below and press Ctrl+K or Ctrl+H. The shortcut is handled once, on the borderlayout.</n:p>
+    <borderlayout height="200px" ctrlKeys="^k^h"
+                  onCtrlKey='ctrlKeyResult.setValue("onCtrlKey, keyCode: " + event.getKeyCode())'>
+        <north size="50px">
+            <textbox width="250px" placeholder="Focus here and press Ctrl+K"/>
+        </north>
+        <west size="200px" title="West">
+            <textbox width="150px" placeholder="Or here"/>
+        </west>
+        <center>
+            <textbox width="250px" placeholder="Press Ctrl+K or Ctrl+H"/>
+        </center>
+    </borderlayout>
+    <label id="ctrlKeyResult" value="No shortcut pressed yet"/>
+
+    <n:h3>context, popup and tooltip</n:h3>
+    <n:p>Right-click any region to open the context menu; hover over the layout to see the tooltip.</n:p>
+    <menupopup id="layoutMenu">
+        <menuitem label="Collapse West" onClick="contextWest.setOpen(false)"/>
+        <menuitem label="Expand West" onClick="contextWest.setOpen(true)"/>
+    </menupopup>
+    <popup id="layoutTip">
+        <label value="This tooltip is set on the borderlayout itself."/>
+    </popup>
+    <borderlayout height="200px" context="layoutMenu" tooltip="layoutTip">
+        <west id="contextWest" size="200px" title="West" collapsible="true">
+            <label value="Right-click me"/>
+        </west>
+        <center>
+            <label value="Right-click or hover anywhere in the layout"/>
+        </center>
+    </borderlayout>
+</zk>
