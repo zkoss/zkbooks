@@ -10,8 +10,8 @@ import org.zkoss.zul.*;
 import org.zkoss.zul.theme.Themes;
 
 public class PreviewComposer extends SelectorComposer<Component> {
-    static String[] themeNames = { "iceblue", "breeze", "atlantic" };
-    private ListModelList model = new ListModelList(themeNames);
+    // list the themes registered in this application (e.g. marble, plus iceblue when its jar is on the class path)
+    private ListModelList model = new ListModelList(Themes.getThemes());
 
     @Wire
     private Selectbox themeBox;

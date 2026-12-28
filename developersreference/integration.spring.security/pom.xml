@@ -10,7 +10,7 @@
   <packaging>war</packaging>
   
 	<properties>
-		<zk.version>11.0.0-Beta-Eval</zk.version>
+		<zk.version>11.0.0.FL.20261224-Eval</zk.version>
 		<springsecurity.version>3.1.2.RELEASE</springsecurity.version>
 		<packname>-${maven.build.timestamp}</packname>
 	</properties>
@@ -141,8 +141,8 @@
 				<artifactId>maven-compiler-plugin</artifactId>
 				<version>2.3.2</version>
 				<configuration>
-					<source>1.6</source>
-					<target>1.6</target>
+					<source>11</source>
+					<target>11</target>
 				</configuration>
 			</plugin>
 			<plugin>

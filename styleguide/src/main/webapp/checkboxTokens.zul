@@ -1,0 +1,39 @@
+<!-- Demonstrates the checkbox theme variables zk-checkbox-size and zk-checkbox-border-width
+     (ZK-6365, ZK 11.0.0) in a compact-density grid. The box size applies to the default and
+     tristate molds (checked, unchecked, indeterminate); the switch mold does not read it. -->
+<zk xmlns:ca="client/attribute">
+    <div sclass="z-p-4 z-d-flex z-gap-4">
+        <div id="defaultCase" ca:data-density="compact">
+            <label sclass="z-fw-bold" value="Default: 18px box, 2px border"/>
+            <grid width="420px">
+                <columns>
+                    <column label="State" width="140px"/>
+                    <column label="Checkbox"/>
+                </columns>
+                <rows>
+                    <row><label value="unchecked"/><checkbox/></row>
+                    <row><label value="checked"/><checkbox checked="true"/></row>
+                    <row><label value="indeterminate"/><checkbox indeterminate="true"/></row>
+                    <row><label value="switch mold"/><checkbox mold="switch" checked="true"/></row>
+                </rows>
+            </grid>
+        </div>
+        <!-- the variables inherit, so setting them on a container restyles only the checkboxes inside it -->
+        <div id="overrideCase" ca:data-density="compact"
+             style="--zk-checkbox-size:16px; --zk-checkbox-border-width:1px">
+            <label sclass="z-fw-bold" value="Override: 16px box, 1px border"/>
+            <grid width="420px">
+                <columns>
+                    <column label="State" width="140px"/>
+                    <column label="Checkbox"/>
+                </columns>
+                <rows>
+                    <row><label value="unchecked"/><checkbox/></row>
+                    <row><label value="checked"/><checkbox checked="true"/></row>
+                    <row><label value="indeterminate"/><checkbox indeterminate="true"/></row>
+                    <row><label value="switch mold"/><checkbox mold="switch" checked="true"/></row>
+                </rows>
+            </grid>
+        </div>
+    </div>
+</zk>

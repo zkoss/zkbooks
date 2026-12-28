@@ -1,0 +1,78 @@
+<!-- Demonstrates the Marble theme customization (ZK-6112, ZK 11.0.0): brand color seed, density,
+     a component theme variable override and the z-bg-* utility classes.
+     See ZK Style Customization Guide / Marble Theme. -->
+<zk xmlns:ca="client/attribute">
+    <zscript><![CDATA[
+        import org.zkoss.zul.theme.MarbleBrand;
+        import org.zkoss.zul.theme.MarbleDensity;
+        import org.zkoss.zk.ui.util.Clients;
+    ]]></zscript>
+    <div sclass="z-p-4 z-vstack-md">
+        <label sclass="z-text-lg z-fw-bold" value="Marble theme"/>
+
+        <!-- 1. Brand color: zk-color-primary is the seed, the other colors derive from it -->
+        <div id="brand" sclass="z-paper z-p-4 z-vstack">
+            <label sclass="z-fw-bold" value="1. Brand color (whole application)"/>
+            <div sclass="z-hstack">
+                <button id="brandDefault" label="Default" onClick="MarbleBrand.apply(MarbleBrand.Brand.DEFAULT); Clients.evalJavaScript(&quot;document.documentElement.style.removeProperty('--zk-color-primary')&quot;)"/>
+                <button id="brandSlate" label="Slate" onClick="MarbleBrand.apply(MarbleBrand.Brand.SLATE)"/>
+                <button id="brandCopper" label="Copper" onClick="MarbleBrand.apply(MarbleBrand.Brand.COPPER)"/>
+                <button id="brandSeed" label="Custom seed #6a1b9a"
+                        onClick="MarbleBrand.apply(MarbleBrand.Brand.DEFAULT); Clients.evalJavaScript(&quot;document.documentElement.style.setProperty('--zk-color-primary','#6a1b9a')&quot;)"/>
+            </div>
+            <div sclass="z-hstack">
+                <button label="Primary button"/>
+                <checkbox label="Checked" checked="true"/>
+                <textbox value="Focus me"/>
+            </div>
+        </div>
+
+        <!-- 2. Density: data-density on <html> (whole app) or on one container -->
+        <div id="density" sclass="z-paper z-p-4 z-vstack">
+            <label sclass="z-fw-bold" value="2. Density (comfortable vs compact)"/>
+            <div sclass="z-hstack">
+                <button id="appCompact" label="Whole app: compact" onClick="MarbleDensity.apply(MarbleDensity.Density.COMPACT)"/>
+                <button id="appComfortable" label="Whole app: comfortable" onClick="MarbleDensity.apply(MarbleDensity.Density.COMFORTABLE)"/>
+                <button id="regionCompact" label="Region B: compact" onClick="MarbleDensity.apply(regionB, MarbleDensity.Density.COMPACT)"/>
+                <button id="regionComfortable" label="Region B: comfortable" onClick="MarbleDensity.apply(regionB, MarbleDensity.Density.COMFORTABLE)"/>
+            </div>
+            <div sclass="z-d-grid z-grid-cols-2 z-gap-4">
+                <div id="regionA" sclass="z-vstack">
+                    <label value="Region A (inherits the page density)"/>
+                    <textbox value="Textbox"/>
+                    <button label="Button"/>
+                </div>
+                <!-- the client/attribute namespace renders data-density on this container only -->
+                <div id="regionB" ca:data-density="compact" sclass="z-vstack">
+                    <label value="Region B (data-density=compact)"/>
+                    <textbox value="Textbox"/>
+                    <button label="Button"/>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Component theme variables: zk-button-* set on a container restyle only its buttons -->
+        <div id="component" sclass="z-paper z-p-4 z-vstack">
+            <label sclass="z-fw-bold" value="3. Component theme variables (--zk-button-radius, --zk-button-bg, --zk-button-fg)"/>
+            <div sclass="z-hstack">
+                <div id="pillRegion" style="--zk-button-radius:9999px; --zk-button-bg:#6750a4; --zk-button-fg:#fff">
+                    <button id="pillButton" label="Pill (restyled)"/>
+                </div>
+                <button id="plainButton" label="Default (unchanged)"/>
+            </div>
+        </div>
+
+        <!-- 4. Utility classes: z-bg-* paint a surface with a role color, z-hstack/z-vstack space children -->
+        <div id="utility" sclass="z-paper z-p-4 z-vstack">
+            <label sclass="z-fw-bold" value="4. z-bg-* utility classes"/>
+            <div sclass="z-hstack">
+                <button label="primary" sclass="z-bg-primary"/>
+                <button label="secondary" sclass="z-bg-secondary"/>
+                <button label="error" sclass="z-bg-error"/>
+                <button label="success" sclass="z-bg-success"/>
+                <button label="warning" sclass="z-bg-warning"/>
+                <button label="info" sclass="z-bg-info"/>
+            </div>
+        </div>
+    </div>
+</zk>

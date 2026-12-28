@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a documentation example repository for the **ZK Framework** (versions targeting 11.0.0-Beta-Eval). It contains 700+ runnable code examples that accompany ZK documentation across multiple guides:
+This is a documentation example repository for the **ZK Framework** (versions targeting 11.0.0.FL.20261224-Eval). It contains 700+ runnable code examples that accompany ZK documentation across multiple guides:
 - ZK Developer's Reference
 - ZK Component Reference
 - ZK MVVM Reference
@@ -122,7 +122,7 @@ public void updateName() {
 
 - **Java 11** (source and target); running needs **JDK 17**, because the ZK 11 jars are Java 17 class files
 - **Apache Maven 3.x** — Build automation
-- **ZK Framework 11.0.0-Beta-Eval** — Primary UI framework
+- **ZK Framework 11.0.0.FL.20261224-Eval** — Primary UI framework
   - zkmax, zuti, zhtml, za11y, zkplus, client-bind modules
 
 ### Backend Frameworks
@@ -262,7 +262,7 @@ See `mymodule/` for pattern of creating reusable ZK modules:
 
 ### ZK Version
 
-All projects target **ZK 11.0.0-Beta-Eval**:
+All projects target **ZK 11.0.0.FL.20261224-Eval**:
 - Update `<version>` tags in all `pom.xml` files to upgrade versions
 - ZK repositories configured in each `pom.xml`
 - Evaluation version includes enterprise features (zkmax, etc.)
@@ -277,5 +277,5 @@ All projects target **ZK 11.0.0-Beta-Eval**:
 
 ## Branch Information
 
-- **master** — Latest ZK version (11.0.0-Beta-Eval)
+- **master** — Latest ZK version (11.0.0.FL.20261224-Eval)
 - Other branches may target older ZK versions

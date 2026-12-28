@@ -1,0 +1,38 @@
+<!-- Demonstrates switching Theme Pack themes at run time (ZK-6373, ZK 11.0.0, ZK EE).
+     The Theme Pack and WCAG themes are built into zkmax; each one is served from the IceBlue theme jar
+     (org.zkoss.theme:iceblue), so this project declares that dependency in its pom.xml.
+     To make one the application default, add to WEB-INF/zk.xml (a user's cookie, set below, takes precedence):
+       <library-property>
+           <name>org.zkoss.theme.preferred</name>
+           <value>deepsea</value>
+       </library-property>
+     Themes.setTheme() stores the choice in a cookie; the page is reloaded so the new theme CSS is linked. -->
+<zk>
+    <zscript><![CDATA[
+        import org.zkoss.zul.theme.Themes;
+        String[] wanted = {"marble", "iceblue", "amber", "deepsea", "emerald", "ruby", "material", "wcag", "wcag_navy"};
+        String current = Themes.getCurrentTheme();
+        List names = new ArrayList();
+        for (String n : wanted)
+            if (Themes.hasTheme(n)) names.add(n);
+        void pick(String name) {
+            Themes.setTheme(Executions.getCurrent(), name);
+            Executions.sendRedirect("");
+        }
+    ]]></zscript>
+    <!-- plain layouts, not Marble utility classes: IceBlue-based Theme Pack themes do not define z-p-*, z-hstack, etc. -->
+    <vlayout spacing="12px" style="padding: 16px">
+        <label style="font-size: 1.25em; font-weight: bold" value="Theme Pack themes"/>
+        <label id="current" value="Current theme: ${current}"/>
+        <hlayout spacing="8px">
+            <button forEach="${names}" label="${each}" onClick="pick(self.label)"/>
+        </hlayout>
+        <window title="Preview" border="normal" width="420px">
+            <vlayout>
+                <button label="Button"/>
+                <textbox value="Textbox"/>
+                <checkbox label="Checkbox" checked="true"/>
+            </vlayout>
+        </window>
+    </vlayout>
+</zk>
