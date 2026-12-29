@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Note: when begin and end are bound separately, the binder sets begin first and Daterangebox validates it
+     against the old end, so a ViewModel change that moves begin past the old end is rejected with
+     "Begin date must not be later than end date". The shifts below stay within the range length; to move a
+     whole range freely, bind the whole-range property (e.g. valueInLocalDate) instead.
+     Demonstrates: Daterangebox data binding to java.time types
+     (ZK EE, ZK 11.0.0, ZK-6123): beginValueInLocalDate/endValueInLocalDate and
+     beginValueInLocalDateTime/endValueInLocalDateTime. Values are saved on onChange. -->
+<zk xmlns:n="native">
+	<div viewModel="@id('vm') @init('org.zkoss.reference.component.input.DaterangeboxBindingVM')">
+		<n:h1>LocalDate</n:h1>
+		<daterangebox id="stay" beginValueInLocalDate="@bind(vm.checkIn)"
+					  endValueInLocalDate="@bind(vm.checkOut)"/>
+		<n:p>ViewModel: <label id="stayVm" value="@load(vm.checkIn)"/> to <label id="stayVm2" value="@load(vm.checkOut)"/></n:p>
+		<button id="nextWeek" label="Next week (ViewModel changes)" onClick="@command('nextWeek')"/>
+
+		<n:h1>LocalDateTime</n:h1>
+		<daterangebox id="meeting" showTime="true"
+					  beginValueInLocalDateTime="@bind(vm.start)"
+					  endValueInLocalDateTime="@bind(vm.end)"/>
+		<n:p>ViewModel: <label id="meetingVm" value="@load(vm.start)"/> to <label id="meetingVm2" value="@load(vm.end)"/></n:p>
+		<button id="nextDay" label="Next day (ViewModel changes)" onClick="@command('nextDay')"/>
+	</div>
+</zk>

@@ -1,0 +1,33 @@
+<?page complete="true"?>
+<!-- Demonstrates: Automatic CSP Configuration (zk_dev_ref/security_tips/automatic_csp_through_zk_configuration).
+     ZK 11.0.0, ZK-5997: with csp-enabled and csp-strict-dynamic-enabled in zk.xml, script-src carries a
+     per-request nonce and 'strict-dynamic' but no 'unsafe-inline'. Requires ZK EE. -->
+<html xmlns="http://www.zkoss.org/2005/zk/native"
+      xmlns:u="http://www.zkoss.org/2005/zul">
+    <head>
+        <zkhead/>
+        <!-- ${cspNonce} is the nonce of this response; it matches the nonce in the Content-Security-Policy header.
+             ZK keeps an author-supplied nonce and does not add a second one. -->
+        <script nonce="${cspNonce}">
+            window.applicationReady = true;
+        </script>
+    </head>
+    <body>
+        <h3>ZK built-in CSP without unsafe-inline</h3>
+        <p>Nonce of this response: <u:label id="nonceLabel" value="${cspNonce}"/></p>
+        <p>
+            <u:button id="readyBtn" label="Check applicationReady">
+                <u:attribute name="onClick"><![CDATA[
+                    // the server side pushes a script; ZK stamps it with the request nonce
+                    org.zkoss.zk.ui.util.Clients.evalJavaScript(
+                        "zk.Widget.$('$result').setValue('window.applicationReady = ' + window.applicationReady)");
+                ]]></u:attribute>
+            </u:button>
+            <u:label id="result"/>
+        </p>
+        <p>
+            Open the browser developer tools: the Content-Security-Policy response header has a
+            <code>'nonce-...'</code> in script-src and no <code>'unsafe-inline'</code>, and the console shows no CSP violation.
+        </p>
+    </body>
+</html>

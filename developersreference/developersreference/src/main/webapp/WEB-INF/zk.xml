@@ -17,6 +17,8 @@
 	</client-config>
 	<system-config>
 		<label-location>/WEB-INF/zk-label.properties</label-location>
+		<!-- ZK 11.0.0 (ZK-6089): "~./" loads the file from the classpath's /web directory -->
+		<label-location>~./labels/classpathLabels.properties</label-location>
 	</system-config>
 	<language-config>
 		<addon-uri>/WEB-INF/lang-addon.xml</addon-uri>

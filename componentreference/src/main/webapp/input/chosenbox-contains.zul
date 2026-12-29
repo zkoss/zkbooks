@@ -1,7 +1,7 @@
 <!--
-Since ZK 11.0.0:
-- the custom attribute org.zkoss.zul.chosenbox.filterLogic="contains" matches text anywhere in an option (EE)
-- inputAttributes sets HTML attributes on the input element users type in
+- the custom attribute org.zkoss.zul.chosenbox.filterLogic="contains" matches text anywhere in an option (EE, since ZK 10.3.0, ZK-5866);
+  combined with a ListSubModel it works since ZK 11.0.0, see chosenbox-submodel.zul
+- since ZK 11.0.0: inputAttributes sets HTML attributes on the input element users type in
 -->
 <zk xmlns:n="native">
     <zscript><![CDATA[

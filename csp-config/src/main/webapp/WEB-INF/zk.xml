@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Demonstrates ZK's built-in CSP (ZK EE): csp-enabled plus csp-strict-dynamic-enabled.
+     Since ZK 11.0.0 (ZK-5997) the generated script-src no longer contains 'unsafe-inline'. -->
+<zk>
+	<system-config>
+		<!-- sends the Content-Security-Policy response header -->
+		<csp-enabled>true</csp-enabled>
+		<!-- adds a per-request nonce and 'strict-dynamic' to script-src; requires csp-enabled -->
+		<csp-strict-dynamic-enabled>true</csp-strict-dynamic-enabled>
+	</system-config>
+</zk>

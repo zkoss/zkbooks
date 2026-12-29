@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Demonstrates: stubonlyDescendants, selecting stub-only descendants by component name
+     (ZK 11.0.0, ZK-6096). See stubonly.zul for the per-component stubonly attribute. -->
+<zk xmlns:n="native">
+	<div id="area" stubonlyDescendants="label, separator">
+		<label id="heading" value="Matched by name: a stub-only label"/>
+		<separator/>
+		<button id="live" label="Not matched: a normal button, the server still sees it">
+			<attribute name="onClick"><![CDATA[
+				result.setValue("live button clicked on the server");
+			]]></attribute>
+		</button>
+		<separator/>
+		<label id="kept" stubonly="false" value="Matches the selector but stubonly=false keeps it a normal component"/>
+	</div>
+	<n:hr/>
+	<button label="List components on the server">
+		<attribute name="onClick"><![CDATA[
+			StringBuilder sb = new StringBuilder();
+			for (Component c : area.getDesktop().getComponents()) {
+				if (c.getId().length() > 0 && !(c.getParent() == null))
+					sb.append(c.getId()).append("=").append(c.getClass().getSimpleName()).append("; ");
+			}
+			result.setValue(sb.toString());
+		]]></attribute>
+	</button>
+	<n:p>Server-side result: <label id="result"/></n:p>
+</zk>

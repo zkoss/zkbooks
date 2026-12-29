@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Demonstrates: Chosenbox "contains" filtering with a ListSubModel (ZK EE, ZK 11.0.0, ZK-6056).
+     With filterLogic="contains" the ListSubModel's default startsWith pre-filter is bypassed,
+     so typing a middle part of an option still matches. -->
+<zk xmlns:n="native">
+	<zscript><![CDATA[
+		ListModelList countries = new ListModelList(new String[] {
+			"Finland", "Iceland", "Ireland", "Netherlands", "New Zealand",
+			"Poland", "Switzerland", "Thailand", "Japan", "Germany"});
+		ListSubModel subModel = ListModels.toListSubModel(countries);
+		ListSubModel subModel2 = ListModels.toListSubModel(countries);
+	]]></zscript>
+
+	<n:h3>ListSubModel, default: starts with</n:h3>
+	<n:p>Type "land": nothing matches, because the ListSubModel only keeps options that start with it.</n:p>
+	<chosenbox id="startsWith" model="${subModel}" width="400px"/>
+
+	<n:h3>ListSubModel with filterLogic="contains"</n:h3>
+	<n:p>Type "land": Finland, Iceland, Ireland, Netherlands, New Zealand, Poland, Switzerland and Thailand all match.</n:p>
+	<chosenbox id="contains" model="${subModel2}" width="400px">
+		<custom-attributes org.zkoss.zul.chosenbox.filterLogic="contains"/>
+	</chosenbox>
+</zk>

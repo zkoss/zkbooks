@@ -39,6 +39,7 @@ Each is a standalone Maven project in the `developersreference/` directory:
 - **`mymodule/`** — Example of creating a reusable ZK module
 - **`styleguide/`** — Style customization and theming examples
 - **`csp-filter/`** — Content Security Policy security examples
+- **`csp-config/`** — ZK 11 automatic CSP through `zk.xml` (`csp-enabled`, `csp-strict-dynamic-enabled`)
 - **`testjmeter/`** — JMeter performance testing setup (deprecated but maintained)
 
 ## Build and Run Commands
