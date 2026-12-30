@@ -1,0 +1,12 @@
+<!-- Daterangebox (ZK EE, 11.0.0) with a fixed value, for comparing themes. Open the popup with the
+     calendar button. -->
+<zk>
+    <zscript><![CDATA[
+        Date begin = java.sql.Date.valueOf("2027-02-15");
+        Date end = java.sql.Date.valueOf("2027-02-19");
+    ]]></zscript>
+    <div sclass="z-p-4"><vlayout spacing="8px">
+        <label value="Reporting period"/>
+        <daterangebox beginValue="${begin}" endValue="${end}" format="yyyy/MM/dd"/>
+    </vlayout></div>
+</zk>

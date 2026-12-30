@@ -1,0 +1,38 @@
+<!-- The same Grid in a wide and in a narrow container (ZK EE, 11.0.0). responsive="stacking" turns
+     each row into a card when the grid itself, not the browser window, is narrower than 768px;
+     responsiveColumns="sm-2 md-none" puts two cards in a row. -->
+<zk>
+    <zscript><![CDATA[
+        String[][] customers = {
+            {"Ada Lovelace", "ada@example.com", "Enterprise", "Active", "success"},
+            {"Grace Hopper", "grace@example.com", "Professional", "Trial", "warning"},
+            {"Katherine Johnson", "katherine@example.com", "Community", "Active", "success"},
+            {"Alan Turing", "alan@example.com", "Enterprise", "Active", "success"}
+        };
+        ListModelList customerModel = new ListModelList(customers);
+    ]]></zscript>
+    <template name="customers">
+        <grid model="${customerModel}" responsive="stacking" responsiveColumns="sm-2 md-none" width="100%">
+            <columns>
+                <column label="Customer"/>
+                <column label="Email"/>
+                <column label="Plan"/>
+                <column label="Status"/>
+            </columns>
+            <template name="model">
+                <row>
+                    <label value="${each[0]}"/>
+                    <label value="${each[1]}"/>
+                    <label value="${each[2]}"/>
+                    <chip label="${each[3]}" severity="${each[4]}"/>
+                </row>
+            </template>
+        </grid>
+    </template>
+    <div id="sample" sclass="sample z-p-4" width="920px"><vlayout spacing="16px">
+        <label sclass="z-text-lg z-fw-bold" value="Wide container"/>
+        <apply template="customers"/>
+        <label sclass="z-text-lg z-fw-bold" value="Narrow container"/>
+        <div width="600px"><apply template="customers"/></div>
+    </vlayout></div>
+</zk>

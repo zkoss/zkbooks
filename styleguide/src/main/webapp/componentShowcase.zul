@@ -1,0 +1,86 @@
+<!-- The components added in ZK 11.0.0 CE, one card each, in the default Marble theme.
+     Click "Delete project" to open the confirmpopup. -->
+<zk>
+    <style>
+        .showcase { width: 920px; background: var(--zk-color-surface-container-low, #f5f7fa); }
+        .showcase-slide {
+            display: flex; flex-direction: column; justify-content: center; gap: 8px;
+            height: 100%; padding: 0 72px; box-sizing: border-box; background: #163a63;
+        }
+        .showcase-slide .z-label { color: #fff; }
+    </style>
+    <div id="showcase" sclass="showcase z-d-grid z-grid-cols-2 z-gap-4 z-p-4">
+        <div sclass="z-paper z-p-4"><vlayout spacing="16px">
+            <label sclass="z-fw-bold" value="Avatar and Avatargroup"/>
+            <hlayout spacing="12px" valign="middle">
+                <avatar label="AL" size="small"/>
+                <avatar label="GH"/>
+                <avatar label="KT" size="large"/>
+                <avatar label="RD" shape="square"/>
+                <avatar iconSclass="z-icon-user"/>
+            </hlayout>
+            <avatargroup maxItems="4">
+                <avatar label="AL"/>
+                <avatar label="GH"/>
+                <avatar label="KT"/>
+                <avatar label="RD"/>
+                <avatar label="MS"/>
+                <avatar label="JW"/>
+            </avatargroup>
+        </vlayout></div>
+        <div sclass="z-paper z-p-4"><vlayout spacing="16px">
+            <label sclass="z-fw-bold" value="Badge"/>
+            <hlayout spacing="32px" valign="middle">
+                <badge count="5"><button label="Inbox" iconSclass="z-icon-mail"/></badge>
+                <badge count="120" severity="warning"><button label="Alerts" iconSclass="z-icon-bell"/></badge>
+                <badge dot="true" severity="error"><button iconSclass="z-icon-user"/></badge>
+            </hlayout>
+        </vlayout></div>
+        <div sclass="z-paper z-p-4"><vlayout spacing="16px">
+            <label sclass="z-fw-bold" value="Chip"/>
+            <hlayout spacing="8px" valign="middle">
+                <chip label="Info" severity="info"/>
+                <chip label="Approved" severity="success"/>
+                <chip label="Warning" severity="warning"/>
+                <chip label="Blocked" severity="error"/>
+                <chip label="Filter" rounded="true" closable="true"/>
+            </hlayout>
+        </vlayout></div>
+        <div sclass="z-paper z-p-4"><vlayout spacing="16px">
+            <label sclass="z-fw-bold" value="Breadcrumb"/>
+            <breadcrumb separator="icon:z-icon-chevron-right">
+                <breadcrumbitem label="Home" href="#"/>
+                <breadcrumbitem label="Products" href="#"/>
+                <breadcrumbitem label="Frameworks" href="#"/>
+                <breadcrumbitem label="ZK"/>
+            </breadcrumb>
+        </vlayout></div>
+        <div sclass="z-paper z-p-4" height="290px"><vlayout spacing="16px">
+            <label sclass="z-fw-bold" value="Confirmpopup"/>
+            <div height="152px"/>
+            <hlayout spacing="12px">
+                <button label="Publish changes"/>
+                <button id="deleteButton" label="Delete project" onClick="confirm.open(self)"/>
+            </hlayout>
+        </vlayout></div>
+        <div sclass="z-paper z-p-4" height="290px"><vlayout spacing="16px">
+            <label sclass="z-fw-bold" value="Carousel"/>
+            <carousel width="404px" height="210px">
+                <carouselitem>
+                    <div sclass="showcase-slide">
+                        <label sclass="z-text-lg z-fw-bold" value="Responsive interfaces"/>
+                        <label value="Adapt grids and navigation to the space available."/>
+                    </div>
+                </carouselitem>
+                <carouselitem>
+                    <div sclass="showcase-slide"><label value="Accessible components"/></div>
+                </carouselitem>
+                <carouselitem>
+                    <div sclass="showcase-slide"><label value="One theme"/></div>
+                </carouselitem>
+            </carousel>
+        </vlayout></div>
+    </div>
+    <confirmpopup id="confirm" placement="top" severity="error" title="Delete project"
+                  message="This action cannot be undone." defaultFocus="cancel"/>
+</zk>
