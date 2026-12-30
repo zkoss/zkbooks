@@ -1,0 +1,21 @@
+<!-- Demonstrates the Marble dark color scheme (ZK-6361, ZK 11.0.0).
+     MarbleColorScheme.apply() switches the whole application and stores the choice in a cookie.
+     To set the application default, add to WEB-INF/zk.xml (light, dark or auto; a stored choice takes precedence):
+       <library-property>
+           <name>org.zkoss.theme.marble.colorScheme</name>
+           <value>auto</value>
+       </library-property>
+     The scheme works in Marble only, not in IceBlue or Theme Pack themes. -->
+<zk>
+    <zscript><![CDATA[
+        import org.zkoss.zul.theme.MarbleColorScheme;
+    ]]></zscript>
+    <vlayout spacing="16px" style="padding: 16px">
+        <hlayout spacing="8px">
+            <button id="light" label="Light" onClick="MarbleColorScheme.apply(MarbleColorScheme.Scheme.LIGHT)"/>
+            <button id="dark" label="Dark" onClick="MarbleColorScheme.apply(MarbleColorScheme.Scheme.DARK)"/>
+            <button id="auto" label="Auto (follow the OS)" onClick="MarbleColorScheme.apply(MarbleColorScheme.Scheme.AUTO)"/>
+        </hlayout>
+        <include src="themeSample.zul"/>
+    </vlayout>
+</zk>

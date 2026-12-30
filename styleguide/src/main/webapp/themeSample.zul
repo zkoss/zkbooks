@@ -1,0 +1,52 @@
+<!-- Sample order screen for comparing themes and color schemes. Included by darkTheme.zul; open it
+     directly to view it in the current theme (see themePack.zul for switching Theme Pack themes).
+     It uses plain layouts, not Marble utility classes, so it renders in IceBlue-based themes too. -->
+<zk>
+    <zscript><![CDATA[
+        String[][] orders = {
+            {"SO-1042", "Northwind Traders", "Shipped", "$1,280.00"},
+            {"SO-1043", "Blue Harbor Cafe", "Packing", "$346.50"},
+            {"SO-1044", "Summit Outfitters", "Pending", "$2,915.00"},
+            {"SO-1045", "Greenfield Market", "Shipped", "$780.25"}
+        };
+        Date orderDate = java.sql.Date.valueOf("2027-01-15");
+        ListModelList statuses = new ListModelList(new String[] {"All", "Shipped", "Packing", "Pending"});
+        statuses.addToSelection("All");
+        ListModelList orderModel = new ListModelList(orders);
+        orderModel.addToSelection(orders[1]);
+    ]]></zscript>
+    <window title="Orders" border="normal" width="720px">
+        <vlayout spacing="16px">
+            <hlayout spacing="12px" valign="middle">
+                <textbox placeholder="Search customer" width="200px"/>
+                <combobox model="${statuses}" readonly="true" width="140px"/>
+                <datebox value="${orderDate}" format="yyyy-MM-dd" width="160px"/>
+                <button label="Search"/>
+            </hlayout>
+            <listbox model="${orderModel}" checkmark="true" multiple="true">
+                <listhead>
+                    <listheader label="Order" width="130px"/>
+                    <listheader label="Customer"/>
+                    <listheader label="Status" width="120px"/>
+                    <listheader label="Total" width="120px" align="right"/>
+                </listhead>
+                <template name="model">
+                    <listitem>
+                        <listcell label="${each[0]}"/>
+                        <listcell label="${each[1]}"/>
+                        <listcell label="${each[2]}"/>
+                        <listcell label="${each[3]}"/>
+                    </listitem>
+                </template>
+            </listbox>
+            <hlayout spacing="16px" valign="middle">
+                <checkbox label="Notify customer" checked="true"/>
+                <radiogroup>
+                    <radio label="Standard" checked="true"/>
+                    <radio label="Express"/>
+                </radiogroup>
+                <progressmeter value="65" width="160px"/>
+            </hlayout>
+        </vlayout>
+    </window>
+</zk>

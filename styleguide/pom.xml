@@ -3,7 +3,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>org.zkoss</groupId>
 	<artifactId>styleguide</artifactId>
-	<version>11.0.0.FL.20261224-Eval</version>
+	<version>11.0.0.FL.20261229-Eval</version>
 	<properties>
 		<maven.compiler.source>11</maven.compiler.source>
 		<maven.compiler.target>11</maven.compiler.target>
@@ -57,7 +57,7 @@
 		<dependency>
 			<groupId>org.zkoss.theme</groupId>
 			<artifactId>iceblue</artifactId>
-			<version>11.0.0.FL.20261223-Eval</version>
+			<version>11.0.0.FL.20261229-Eval</version>
 		</dependency>
 	</dependencies>
 	<build>

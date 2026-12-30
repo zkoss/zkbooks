@@ -25,7 +25,7 @@
 
 		<!-- Pin literally. The eval repo's <release> pointer is a jakarta build (11.0.0-jakarta.FL.*-Eval),
 		     so RELEASE/LATEST/version-ranges would silently select the jakarta flavor. -->
-		<zk.version>11.0.0.FL.20261224-Eval</zk.version>
+		<zk.version>11.0.0.FL.20261229-Eval</zk.version>
 		<zats.version>10.2.1</zats.version>
 		<zkwebdriver.version>1.4.43.0.0</zkwebdriver.version>
 		<jetty.version>10.0.24</jetty.version>
@@ -110,7 +110,7 @@
 	</dependencyManagement>
 
 	<dependencies>
-		<!-- ============ the component itself: ZK 11.0.0.FL.20261224-Eval, javax ============ -->
+		<!-- ============ the component itself: ZK 11.0.0.FL.20261229-Eval, javax ============ -->
 		<!-- zul brings zk, zweb, zcommon, zel, zkwebfragment transitively. -->
 		<dependency>
 			<groupId>org.zkoss.zk</groupId>
